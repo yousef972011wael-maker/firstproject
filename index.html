@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Dashboard</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dashboard">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <div class="brand">
+        <svg class="brand-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="brand-text">Dashboard</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">&times;</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-route="overview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Overview</span>
+      </a>
+      <a href="#" class="nav-item" data-route="analytics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="#" class="nav-item" data-route="reports">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Reports</span>
+      </a>
+      <a href="#" class="nav-item" data-route="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">JD</div>
+        <div class="user-details">
+          <span class="user-name">Jane Doe</span>
+          <span class="user-role">Administrator</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== SIDEBAR OVERLAY (mobile) ===== -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="hamburger" id="sidebarToggle" aria-label="Toggle sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 class="page-title">Dashboard Overview</h1>
+      </div>
+      <div class="header-right">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" id="globalSearch" placeholder="Search anything..." aria-label="Global search" />
+        </div>
+        <button class="notification-btn" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== KPI CARDS ===== -->
+    <section class="kpi-section" aria-label="Key performance indicators">
+      <div class="kpi-grid">
+        <!-- Card 1: Revenue -->
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Revenue</span>
+            <span class="kpi-icon revenue-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiRevenue">$0</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend trend-up" id="kpiRevenueTrend">▲ +12.5%</span>
+            <span class="kpi-period">vs last period</span>
+          </div>
+        </article>
+        <!-- Card 2: Users -->
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Active Users</span>
+            <span class="kpi-icon users-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiUsers">0</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend trend-up" id="kpiUsersTrend">▲ +8.2%</span>
+            <span class="kpi-period">vs last period</span>
+          </div>
+        </article>
+        <!-- Card 3: Orders -->
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Orders</span>
+            <span class="kpi-icon orders-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiOrders">0</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend trend-up" id="kpiOrdersTrend">▲ +5.7%</span>
+            <span class="kpi-period">vs last period</span>
+          </div>
+        </article>
+        <!-- Card 4: Conversion -->
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Conversion Rate</span>
+            <span class="kpi-icon conversion-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiConversion">0%</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend trend-down" id="kpiConversionTrend">▼ -2.1%</span>
+            <span class="kpi-period">vs last period</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== FILTER CONTROLS ===== -->
+    <section class="filter-section" aria-label="Dashboard filters">
+      <div class="filter-group">
+        <label for="dateRange" class="filter-label">Date Range</label>
+        <select id="dateRange" class="filter-select">
+          <option value="7days">Last 7 Days</option>
+          <option value="30days">Last 30 Days</option>
+          <option value="90days">Last 90 Days</option>
+          <option value="year" selected>This Year</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="categoryFilter" class="filter-label">Category</label>
+        <select id="categoryFilter" class="filter-select">
+          <option value="all">All Categories</option>
+          <option value="electronics">Electronics</option>
+          <option value="clothing">Clothing</option>
+          <option value="food">Food &amp; Beverage</option>
+          <option value="home">Home &amp; Garden</option>
+          <option value="sports">Sports</option>
+        </select>
+      </div>
+      <button class="filter-reset-btn" id="resetFilters">Reset Filters</button>
+    </section>
+
+    <!-- ===== CHARTS SECTION ===== -->
+    <section class="charts-section" aria-label="Data visualizations">
+      <div class="chart-card chart-card-wide">
+        <div class="chart-header">
+          <h2 class="chart-title">Revenue Overview</h2>
+          <span class="chart-badge">Real-time</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h2 class="chart-title">Active Users</h2>
+          <span class="chart-badge">Monthly</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <h2 class="chart-title">Category Distribution</h2>
+          <span class="chart-badge">Proportions</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="doughnutChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RECENT ACTIVITY TABLE ===== -->
+    <section class="table-section" aria-label="Recent activity">
+      <div class="table-header">
+        <h2 class="table-title">Recent Activity</h2>
+        <div class="table-search-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="tableSearch" class="table-search" placeholder="Search activities..." aria-label="Search table" />
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table" id="activityTable">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Action</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Rows populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span class="table-info" id="tableInfo">Showing 0 of 0 entries</span>
+      </div>
+    </section>
+  </main>
+
+  </div><!-- /.dashboard -->
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
